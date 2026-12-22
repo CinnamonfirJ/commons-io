@@ -16,6 +16,8 @@
  */
 package org.apache.commons.io.comparator;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import java.io.File;
 
 import org.apache.commons.io.FileUtils;
@@ -32,27 +34,21 @@ class DirectoryFileComparatorTest extends ComparatorAbstractTest {
         comparator = (AbstractFileComparator) DirectoryFileComparator.DIRECTORY_COMPARATOR;
         reverse = DirectoryFileComparator.DIRECTORY_REVERSE;
         final File currentDir = FileUtils.current();
-        equalFile1 = new File(currentDir, "src");
-        equalFile2 = new File(currentDir, "src/site/xdoc");
+        equalFile1 = new File(currentDir, "pom.xml");
+        equalFile2 = new File(currentDir, "README.md");
         lessFile   = new File(currentDir, "src");
         moreFile   = new File(currentDir, "pom.xml");
     }
 
     /**
-     * Test the comparator array sort.
+     * Test that two directories compare as equal.
      */
-    @Override
     @Test
-    void testSortArray() {
-        // skip sort test
-    }
-
-    /**
-     * Test the comparator array sort.
-     */
-    @Override
-    void testSortList() {
-        // skip sort test
+    void testCompareDirectories() {
+        final File dir1 = new File(FileUtils.current(), "src");
+        final File dir2 = new File(FileUtils.current(), "src/site/xdoc");
+        assertEquals(0, comparator.compare(dir1, dir2), "equal");
+        assertEquals(0, reverse.compare(dir1, dir2), "reverse equal");
     }
 }
 
