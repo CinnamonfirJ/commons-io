@@ -32,7 +32,7 @@ import org.junit.jupiter.api.io.TempDir;
 /**
  * Tests {@link FileFilterUtils} and friends.
  */
-class AbstractFilterTest {
+abstract class AbstractFilterTest {
 
     /**
      * The subversion directory name.
