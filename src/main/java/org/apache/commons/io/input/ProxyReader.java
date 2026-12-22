@@ -35,7 +35,7 @@ import org.apache.commons.io.IOUtils;
  */
 public abstract class ProxyReader extends FilterReader {
 
-    private final Object lock = new Object();
+    private final Object markResetLock = new Object();
 
     /**
      * Constructs a new ProxyReader.
@@ -133,7 +133,7 @@ public abstract class ProxyReader extends FilterReader {
      */
     @Override
     public void mark(final int readAheadLimit) throws IOException {
-        synchronized (lock) {
+        synchronized (markResetLock) {
             try {
                 in.mark(readAheadLimit);
             } catch (final IOException e) {
@@ -257,7 +257,7 @@ public abstract class ProxyReader extends FilterReader {
      */
     @Override
     public void reset() throws IOException {
-        synchronized (lock) {
+        synchronized (markResetLock) {
             try {
                 in.reset();
             } catch (final IOException e) {

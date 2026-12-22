@@ -17,10 +17,12 @@
 
 package org.apache.commons.io.input;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
 import java.io.IOException;
 import java.io.Reader;
+import java.io.StringReader;
 import java.nio.CharBuffer;
 
 import org.junit.jupiter.api.Test;
@@ -58,6 +60,18 @@ class ProxyReaderTest {
 
         ProxyReaderImpl(final Reader proxy) {
             super(proxy);
+        }
+    }
+
+    @Test
+    void testMarkReset() throws Exception {
+        try (ProxyReader proxy = new ProxyReaderImpl(new StringReader("abc"))) {
+            assertEquals('a', proxy.read());
+            proxy.mark(2);
+            assertEquals('b', proxy.read());
+            assertEquals('c', proxy.read());
+            proxy.reset();
+            assertEquals('b', proxy.read());
         }
     }
 
