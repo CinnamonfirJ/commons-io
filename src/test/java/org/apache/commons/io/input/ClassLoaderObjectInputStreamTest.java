@@ -68,7 +68,7 @@ class ClassLoaderObjectInputStreamTest {
         public boolean equals(final Object other) {
             if (other instanceof TestFixture) {
                 final TestFixture tOther = (TestFixture) other;
-                return this.i == tOther.i & this.e == tOther.e & equalObject(tOther.o);
+                return this.i == tOther.i && this.e == tOther.e && equalObject(tOther.o);
             }
             return false;
         }
