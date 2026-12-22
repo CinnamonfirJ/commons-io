@@ -380,6 +380,9 @@ public final class PathUtils {
         if (Objects.equals(fileSystem1, fileSystem2)) {
             return true;
         }
+        if (fileSystem1 == null || fileSystem2 == null) {
+            return false;
+        }
         final List<Path> sortedList1 = toSortedList(fileSystem1.getRootDirectories());
         final List<Path> sortedList2 = toSortedList(fileSystem2.getRootDirectories());
         if (sortedList1.size() != sortedList2.size()) {

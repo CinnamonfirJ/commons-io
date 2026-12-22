@@ -133,6 +133,13 @@ class PathUtilsContentEqualsTest {
     }
 
     @Test
+    void testContentEqualsFileSystemsOneNull() throws Exception {
+        final FileSystem fileSystem = FileSystems.getDefault();
+        assertFalse(PathUtils.contentEquals(fileSystem, null));
+        assertFalse(PathUtils.contentEquals(null, fileSystem));
+    }
+
+    @Test
     void testContentEqualsFileSystemsZipVsZip() throws Exception {
         final Path zipPath = Paths.get("src/test/resources/dir-equals-tests.zip");
         final Path zipCopy = temporaryFolder.toPath().resolve("copy2.zip");
