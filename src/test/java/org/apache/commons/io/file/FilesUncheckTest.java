@@ -372,9 +372,9 @@ class FilesUncheckTest {
     }
 
     @Test
-    void testProbeContentTypeEmpty() {
+    void testProbeContentTypeEmpty() throws IOException {
         // Empty file:
-        FilesUncheck.probeContentType(FILE_PATH_EMPTY);
+        assertEquals(Files.probeContentType(FILE_PATH_EMPTY), FilesUncheck.probeContentType(FILE_PATH_EMPTY));
         // Empirical: probeContentType is null on Windows
         // Empirical: probeContentType is "text/plain" on Ubuntu
         // Empirical: probeContentType is ? on macOS
