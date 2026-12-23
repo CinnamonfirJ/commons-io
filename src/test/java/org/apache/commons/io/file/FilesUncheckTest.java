@@ -363,9 +363,10 @@ class FilesUncheckTest {
     }
 
     @Test
-    void testProbeContentType() {
+    void testProbeContentType() throws IOException {
         // BOM file:
-        FilesUncheck.probeContentType(Paths.get("src/test/resources/org/apache/commons/io/testfileBOM.xml"));
+        final Path path = Paths.get("src/test/resources/org/apache/commons/io/testfileBOM.xml");
+        assertEquals(Files.probeContentType(path), FilesUncheck.probeContentType(path));
         // Empirical: probeContentType is "text/plain" on Windows
         // Empirical: probeContentType is "application/plain" on Ubuntu
         // Empirical: probeContentType is ? on macOS
