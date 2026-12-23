@@ -69,8 +69,7 @@ class CountersTest extends TestArguments {
     @ParameterizedTest
     @MethodSource("numberCounters")
     void testToString(final Counter counter) {
-        // Does not blow up
-        counter.toString();
+        assertEquals("0", counter.toString());
     }
 
     @ParameterizedTest
